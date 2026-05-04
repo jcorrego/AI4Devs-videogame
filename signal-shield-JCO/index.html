@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signal Shield - JCO</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="hud" aria-label="Panel de estado">
+      <div>
+        <p class="eyebrow">LTI Privacy Lab</p>
+        <h1>Signal Shield</h1>
+      </div>
+      <div class="stats" aria-live="polite">
+        <span>Score <strong id="score">0</strong></span>
+        <span>Combo <strong id="combo">0</strong></span>
+        <span>Lives <strong id="lives">3</strong></span>
+      </div>
+    </section>
+
+    <section class="game-wrap">
+      <canvas id="game" width="960" height="540" aria-label="Signal Shield game board"></canvas>
+      <div class="overlay" id="overlay">
+        <h2 id="overlayTitle">Protect the signal</h2>
+        <p id="overlayText">
+          Catch encrypted packets, block leaks, and avoid prompt injections. Move with arrows or WASD.
+        </p>
+        <button id="startBtn" type="button">Start</button>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="Controles">
+      <button type="button" data-dir="left">Left</button>
+      <button type="button" data-action="pause">Pause</button>
+      <button type="button" data-dir="right">Right</button>
+    </section>
+
+    <section class="legend" aria-label="Leyenda">
+      <article>
+        <span class="dot safe"></span>
+        <div>
+          <h3>Encrypted packet</h3>
+          <p>Collect it. Good data handling increases your score.</p>
+        </div>
+      </article>
+      <article>
+        <span class="dot leak"></span>
+        <div>
+          <h3>Data leak</h3>
+          <p>Block it. Letting it pass costs a life.</p>
+        </div>
+      </article>
+      <article>
+        <span class="dot injection"></span>
+        <div>
+          <h3>Prompt injection</h3>
+          <p>Avoid it. It breaks your combo and costs a life.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
